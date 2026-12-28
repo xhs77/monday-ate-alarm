@@ -1,8 +1,12 @@
-"""One-line entry: a funny excuse for the Monday morning disaster."""
+"""One-line entry: a funny excuse for the Monday morning disaster.
+
+Reads entry.txt, checks it is a single sentence within the limit,
+and writes it verbatim to /output/entry.txt.
+"""
 
 import os
 
-MAX_CHARS = 160
+MAX_CHARS = 160  # competition limit for this one-line entry
 
 
 def main() -> None:
@@ -11,6 +15,8 @@ def main() -> None:
         line = f.read().strip()
     if not line or "\n" in line:
         raise ValueError("entry must be one non-empty line")
+    if not (line[0].isalnum() or line[0] in "'\""):
+        raise ValueError(f"entry should start with a word, not {line[0]!r}")
     if len(line) > MAX_CHARS:
         raise ValueError(f"entry is {len(line)} chars, limit is {MAX_CHARS}")
     if line[-1] not in ".!?":
